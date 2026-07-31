@@ -20,9 +20,25 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        <nav className="flex justify-between items-center px-6 py-4 border-b">
+          <span className="font-bold"> Similoluwa Ajegbemika </span>
+          <div className="flex gap-6 text-sm">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/work">Work</a>
+            <a href="/contact">Contact</a>
+          </div>
+        </nav>
+      
+        {children}
+
+
+        <footer className="text-center" text-sm text-gray-500 py-8 border-t mt-12>
+        © {new Date().getFullYear()} Similoluwa Ajegbemika | v1.0 |  
+        </footer>
+      </body>
     </html>
   );
 }
